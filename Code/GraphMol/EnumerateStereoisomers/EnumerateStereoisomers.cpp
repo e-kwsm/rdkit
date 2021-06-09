@@ -272,7 +272,7 @@ bool StereoisomerEnumerator::embeddable(ROMol &isomer) {
   params.randomSeed = d_options.randomSeed >= 0 ? d_options.randomSeed : 0xf00d;
   auto cid = DGeomHelpers::EmbedMolecule(*isomerWithHs, params);
   if (cid >= 0) {
-    Conformer *conf = new Conformer(isomer.getNumAtoms());
+    auto *conf = new Conformer(isomer.getNumAtoms());
     for (unsigned int i = 0; i < isomer.getNumAtoms(); i++) {
       conf->setAtomPos(i, isomerWithHs->getConformer().getAtomPos(i));
     }

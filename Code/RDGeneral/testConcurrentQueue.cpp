@@ -66,7 +66,7 @@ TEST_CASE("ControlCHandler shared state supports concurrent access") {
 }
 
 TEST_CASE("testPushAndPop") {
-  ConcurrentQueue<int> *q = new ConcurrentQueue<int>(4);
+  auto *q = new ConcurrentQueue<int>(4);
   int e1, e2, e3;
   REQUIRE(q->isEmpty());
 
