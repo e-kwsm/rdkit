@@ -112,8 +112,8 @@ size_t SynthonSet::getRascalOrderedSynthonNum(size_t setNum,
 namespace {
 void writeBitSet(std::ostream &os, const boost::dynamic_bitset<> &bitset) {
   streamWrite(os, bitset.size());
-  for (unsigned int i = 0; i < bitset.size(); ++i) {
-    if (bitset[i]) {
+  for (bool b : bitset) {
+    if (b) {
       streamWrite(os, true);
     } else {
       streamWrite(os, false);
@@ -123,9 +123,9 @@ void writeBitSet(std::ostream &os, const boost::dynamic_bitset<> &bitset) {
 void writeSearchOrderSet(std::ostream &os,
                          const std::vector<std::vector<size_t>> &orderSet) {
   streamWrite(os, static_cast<std::uint64_t>(orderSet.size()));
-  for (unsigned int i = 0; i < orderSet.size(); ++i) {
-    streamWrite(os, static_cast<std::uint64_t>(orderSet[i].size()));
-    for (const auto v : orderSet[i]) {
+  for (const auto &i : orderSet) {
+    streamWrite(os, static_cast<std::uint64_t>(i.size()));
+    for (const auto v : i) {
       streamWrite(os, static_cast<std::uint64_t>(v));
     }
   }
@@ -495,8 +495,8 @@ void SynthonSet::buildSynthonFingerprints(
   // The synthons should have had transferProductBondsToSynthons
   // applied to them by now, so that they have a searchMol.
 
-  for (size_t synthSetNum = 0; synthSetNum < d_synthons.size(); ++synthSetNum) {
-    for (const auto &synth : d_synthons[synthSetNum]) {
+  for (auto &d_synthon : d_synthons) {
+    for (const auto &synth : d_synthon) {
       if (ControlCHandler::getGotSignal()) {
         return;
       }
