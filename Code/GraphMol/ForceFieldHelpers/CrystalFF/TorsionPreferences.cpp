@@ -22,7 +22,7 @@
 
 #include <boost/lexical_cast.hpp>
 #include <boost/tokenizer.hpp>
-typedef boost::tokenizer<boost::char_separator<char>> tokenizer;
+using tokenizer = boost::tokenizer<boost::char_separator<char>>;
 #include <boost/flyweight.hpp>
 #include <boost/flyweight/key_value.hpp>
 #include <boost/flyweight/no_tracking.hpp>
@@ -86,7 +86,7 @@ constexpr std::size_t AROM_TORSION_IDX = 2002;
 template <TorsionAngleType T>
 class ExpTorsionAngleCollection {
  public:
-  typedef std::vector<T> ParamsVect;
+  using ParamsVect = std::vector<T>;
   static const ExpTorsionAngleCollection<T> *getParams(
       unsigned int version, bool useSmallRingTorsions,
       bool useMacrocycleTorsions, const std::string &paramData = "")

@@ -700,9 +700,8 @@ std::string MolToSmiles(const ROMol &mol, const SmilesWriteParams &params,
   if (params.canonical) {
     // Sort the vfragsmi, but also sort the atom and bond order vectors into
     // the same order
-    typedef std::tuple<std::string, std::vector<unsigned int>,
-                       std::vector<unsigned int>>
-        tplType;
+    using tplType = std::tuple<std::string, std::vector<unsigned int>,
+                               std::vector<unsigned int>>;
     const auto numFrags = vfragsmi.size();
     std::vector<tplType> tmp(numFrags);
     for (size_t ti = 0; ti < numFrags; ++ti) {
