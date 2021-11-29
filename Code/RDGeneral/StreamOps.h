@@ -112,7 +112,7 @@ inline void appendPackedIntToStream(std::stringstream &ss, std::uint32_t num) {
   char tc;
 
   res = num;
-  while (1) {
+  while (true) {
     if (res < (1 << 7)) {
       val = (res << 1);
       nbytes = 1;
