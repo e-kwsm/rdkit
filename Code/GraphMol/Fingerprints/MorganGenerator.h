@@ -36,13 +36,13 @@ class RDKIT_FINGERPRINTS_EXPORT MorganAtomInvGenerator
    */
   MorganAtomInvGenerator(const bool includeRingMembership = true);
 
-  std::vector<std::uint32_t> *getAtomInvariants(
+  [[nodiscard]] std::vector<std::uint32_t> *getAtomInvariants(
       const ROMol &mol) const override;
 
-  std::string infoString() const override;
+  [[nodiscard]] std::string infoString() const override;
   void toJSON(boost::property_tree::ptree &pt) const override;
   void fromJSON(const boost::property_tree::ptree &) override;
-  MorganAtomInvGenerator *clone() const override;
+  [[nodiscard]] MorganAtomInvGenerator *clone() const override;
 };
 
 /**
@@ -70,13 +70,13 @@ class RDKIT_FINGERPRINTS_EXPORT MorganFeatureAtomInvGenerator
       const std::vector<const ROMol *> *patterns = nullptr);
   ~MorganFeatureAtomInvGenerator();
 
-  std::vector<std::uint32_t> *getAtomInvariants(
+  [[nodiscard]] std::vector<std::uint32_t> *getAtomInvariants(
       const ROMol &mol) const override;
 
-  std::string infoString() const override;
+  [[nodiscard]] std::string infoString() const override;
   void toJSON(boost::property_tree::ptree &pt) const override;
   void fromJSON(const boost::property_tree::ptree &) override;
-  MorganFeatureAtomInvGenerator *clone() const override;
+  [[nodiscard]] MorganFeatureAtomInvGenerator *clone() const override;
 };
 
 /**
@@ -100,13 +100,13 @@ class RDKIT_FINGERPRINTS_EXPORT MorganBondInvGenerator
   MorganBondInvGenerator(const bool useBondTypes = true,
                          const bool useChirality = false);
 
-  std::vector<std::uint32_t> *getBondInvariants(
+  [[nodiscard]] std::vector<std::uint32_t> *getBondInvariants(
       const ROMol &mol) const override;
 
-  std::string infoString() const override;
+  [[nodiscard]] std::string infoString() const override;
   void toJSON(boost::property_tree::ptree &pt) const override;
   void fromJSON(const boost::property_tree::ptree &pt) override;
-  MorganBondInvGenerator *clone() const override;
+  [[nodiscard]] MorganBondInvGenerator *clone() const override;
   ~MorganBondInvGenerator() override = default;
 };
 
@@ -121,7 +121,7 @@ class RDKIT_FINGERPRINTS_EXPORT MorganArguments : public FingerprintArguments {
   bool df_includeRedundantEnvironments = false;
   bool df_useBondTypes = true;
 
-  std::string infoString() const override;
+  [[nodiscard]] std::string infoString() const override;
   void toJSON(boost::property_tree::ptree &pt) const override;
   void fromJSON(const boost::property_tree::ptree &pt) override;
 
@@ -212,11 +212,11 @@ class RDKIT_FINGERPRINTS_EXPORT MorganEnvGenerator
       const std::vector<std::uint32_t> *bondInvariants,
       const bool hashResults = false) const override;
 
-  std::string infoString() const override;
+  [[nodiscard]] std::string infoString() const override;
   void toJSON(boost::property_tree::ptree &pt) const override;
   void fromJSON(const boost::property_tree::ptree &pt) override;
 
-  OutputType getResultSize() const override;
+  [[nodiscard]] OutputType getResultSize() const override;
 };
 
 /**
