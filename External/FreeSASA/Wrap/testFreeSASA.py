@@ -252,18 +252,24 @@ class TestCase(unittest.TestCase):
     shrakerupley = 5000.340175
 
     sasa = rdFreeSASA.CalcSASA(mol, radii=radii)
-    self.assertTrue(abs(sasa - leeRichards) < 1e-5)
+    self.assertLess(abs(sasa - leeRichards), 1e-5)
 
     opts = rdFreeSASA.SASAOpts(rdFreeSASA.ShrakeRupley, rdFreeSASA.Protor)
     sasa = rdFreeSASA.CalcSASA(mol, radii=radii, opts=opts)
-    self.assertTrue(abs(sasa - shrakerupley) < 1e-5)
+    self.assertLess(abs(sasa - shrakerupley), 1e-5)
 
     apolar = rdFreeSASA.CalcSASA(mol, radii, query=rdFreeSASA.MakeFreeSasaAPolarAtomQuery(),
                                  opts=opts)
     polar = rdFreeSASA.CalcSASA(mol, radii, query=rdFreeSASA.MakeFreeSasaPolarAtomQuery(),
                                 opts=opts)
 
+<<<<<<< HEAD
     self.assertTrue(abs(polar + apolar - 5000.340175) < 1e-5)
+||||||| parent of d0ab93d13 (fixup! assertLess)
+    self.assertTrue((polar + apolar - 5000.340175) < 1e-5)
+=======
+    self.assertLess(polar + apolar - 5000.340175, 1e-5)
+>>>>>>> d0ab93d13 (fixup! assertLess)
 
   def test_opts(self):
     fname = os.path.join(os.environ["RDBASE"], "External", "FreeSASA", "test_data", "1d3z.pdb")
@@ -278,7 +284,7 @@ class TestCase(unittest.TestCase):
                                                                leeRichards)):
       opts.algorithm = alg
       sasa = rdFreeSASA.CalcSASA(mol, radii=radii, opts=opts)
-      self.assertTrue(abs(sasa - res) < 1e-5)
+      self.assertLess(abs(sasa - res), 1e-5)
     leeRichards = 5009.93014166
     shrakerupley = 4977.7709106
     opts = rdFreeSASA.SASAOpts()
@@ -287,7 +293,7 @@ class TestCase(unittest.TestCase):
                                                                leeRichards)):
       opts.algorithm = alg
       sasa = rdFreeSASA.CalcSASA(mol, radii=radii, opts=opts)
-      self.assertTrue(abs(sasa - res) < 1e-5)
+      self.assertLess(abs(sasa - res), 1e-5)
 
   def test_radii_length(self):
     fname = os.path.join(os.environ["RDBASE"], "External", "FreeSASA", "test_data", "1d3z.pdb")
