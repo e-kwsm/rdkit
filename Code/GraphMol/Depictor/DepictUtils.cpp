@@ -152,7 +152,7 @@ RDKit::INT_VECT setNbrOrder(unsigned int aid, const RDKit::INT_VECT &nbrs,
   // find the neighbor of aid that is not in nbrs i.e. atom A from the comments
   // in the header file and the store the pair <degree, aid> in the order of
   // increasing degree
-  for (auto anbr : mol.atomNeighbors(mol.getAtomWithIdx(aid))) {
+  for (auto *anbr : mol.atomNeighbors(mol.getAtomWithIdx(aid))) {
     // We used to use degree here instead we will start using the CIP rank here
     if (std::find(nbrs.begin(), nbrs.end(), static_cast<int>(anbr->getIdx())) ==
         nbrs.end()) {
@@ -394,7 +394,7 @@ RDKit::INT_VECT findNextRingToEmbed(const RDKit::INT_VECT &doneRings,
 
 RDKit::INT_VECT getAllRotatableBonds(const RDKit::ROMol &mol) {
   RDKit::INT_VECT res;
-  for (const auto bond : mol.bonds()) {
+  for (auto *const bond : mol.bonds()) {
     int bid = bond->getIdx();
     if ((bond->getStereo() <= RDKit::Bond::STEREOANY) &&
         (!(mol.getRingInfo()->numBondRings(bid)))) {
@@ -447,7 +447,7 @@ bool isSpiroCenter(unsigned int aid, const RDKit::ROMol *mol) {
     return false;
   }
 
-  const auto ringInfo = mol->getRingInfo();
+  auto *const ringInfo = mol->getRingInfo();
   const auto ringIndices = ringInfo->atomMembers(aid);
   if (ringIndices.size() != 2) {
     return false;
@@ -480,7 +480,7 @@ bool isSpiroCenter(unsigned int aid, const RDKit::ROMol *mol) {
   int ring1_neighbors = 0;
   int ring2_neighbors = 0;
 
-  for (auto nbr : mol->atomNeighbors(mol->getAtomWithIdx(aid))) {
+  for (auto *nbr : mol->atomNeighbors(mol->getAtomWithIdx(aid))) {
     unsigned int nbrIdx = nbr->getIdx();
     bool in_ring1 = ring1.test(nbrIdx);
     bool in_ring2 = ring2.test(nbrIdx);
@@ -525,7 +525,7 @@ void getNbrAtomAndBondIds(unsigned int aid, const RDKit::ROMol *mol,
   unsigned int na = mol->getNumAtoms();
   URANGE_CHECK(aid, na);
 
-  for (auto nbr : mol->atomNeighbors(mol->getAtomWithIdx(aid))) {
+  for (auto *nbr : mol->atomNeighbors(mol->getAtomWithIdx(aid))) {
     auto bi = mol->getBondBetweenAtoms(aid, nbr->getIdx())->getIdx();
     aids.push_back(nbr->getIdx());
     bids.push_back(bi);
@@ -670,8 +670,8 @@ std::unique_ptr<RDKit::RWMol> prepareTemplateForRGroups(
   for (const auto &bond : templateMol.bonds()) {
     int atomIdxToRemove = -1;
     int nbrIdx = -1;
-    auto beginAtom = bond->getBeginAtom();
-    auto endAtom = bond->getEndAtom();
+    auto *beginAtom = bond->getBeginAtom();
+    auto *endAtom = bond->getEndAtom();
     if (RDKit::isAtomTerminalRGroupOrQueryHydrogen(beginAtom) &&
         endAtom->hasQuery()) {
       atomIdxToRemove = beginAtom->getIdx();
@@ -687,12 +687,12 @@ std::unique_ptr<RDKit::RWMol> prepareTemplateForRGroups(
   }
   if (!removedIdxToNbrIdx.empty()) {
     reducedTemplateMol.reset(new RDKit::RWMol(templateMol));
-    for (auto reducedTemplateAtom : reducedTemplateMol->atoms()) {
+    for (auto *reducedTemplateAtom : reducedTemplateMol->atoms()) {
       auto formerIdx = reducedTemplateAtom->getIdx();
       reducedTemplateAtom->setProp(FORMER_IDX, formerIdx);
       auto it = removedIdxToNbrIdx.find(formerIdx);
       if (it != removedIdxToNbrIdx.end()) {
-        auto otherAtom = reducedTemplateMol->getAtomWithIdx(it->second);
+        auto *otherAtom = reducedTemplateMol->getAtomWithIdx(it->second);
         std::vector<unsigned int> formerNbrIndices;
         otherAtom->getPropIfPresent(FORMER_NBR_INDICES, formerNbrIndices);
         formerNbrIndices.push_back(formerIdx);
@@ -720,8 +720,9 @@ void reducedToFullMatches(const RDKit::ROMol &reducedQuery,
     }
     RDKit::MatchVectType newMatch;
     for (auto pairIt = match.begin(); pairIt != match.end(); ++pairIt) {
-      const auto reducedQueryAtom = reducedQuery.getAtomWithIdx(pairIt->first);
-      const auto molAtom = molHs.getAtomWithIdx(pairIt->second);
+      const auto *const reducedQueryAtom =
+          reducedQuery.getAtomWithIdx(pairIt->first);
+      const auto *const molAtom = molHs.getAtomWithIdx(pairIt->second);
       unsigned int formerIdx;
       reducedQueryAtom->getProp(FORMER_IDX, formerIdx);
       pairIt->first = formerIdx;

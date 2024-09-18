@@ -277,7 +277,7 @@ void markAtomsBondsArom(const VECT_INT_VECT &brings, const INT_VECT &ringIds,
   // connect as aromatic
   for (const auto &bci : bndCntr) {
     if (bci.second == 1) {
-      auto bond = bondsByIdx[bci.first];
+      auto *bond = bondsByIdx[bci.first];
       bond->setIsAromatic(true);
       switch (bond->getBondType()) {
         case Bond::SINGLE:
@@ -324,7 +324,7 @@ bool incidentNonCyclicMultipleBond(const Atom *at, int &who) {
   // if yes check which atom this bond goes to
   // and record the atomID in who
   const auto &mol = at->getOwningMol();
-  for (const auto bond : mol.atomBonds(at)) {
+  for (auto *const bond : mol.atomBonds(at)) {
     if (!mol.getRingInfo()->numBondRings(bond->getIdx())) {
       if (bond->getValenceContrib(at) >= 2.0) {
         who = bond->getOtherAtomIdx(at->getIdx());
@@ -338,7 +338,7 @@ bool incidentNonCyclicMultipleBond(const Atom *at, int &who) {
 bool incidentCyclicMultipleBond(const Atom *at) {
   PRECONDITION(at, "bad atom");
   const auto &mol = at->getOwningMol();
-  for (const auto bond : mol.atomBonds(at)) {
+  for (auto *const bond : mol.atomBonds(at)) {
     if (mol.getRingInfo()->numBondRings(bond->getIdx())) {
       if (bond->getValenceContrib(at) >= 2.0) {
         return true;
@@ -352,7 +352,7 @@ bool incidentMultipleBond(const Atom *at) {
   PRECONDITION(at, "bad atom");
   const auto &mol = at->getOwningMol();
   auto deg = at->getDegree() + at->getNumExplicitHs();
-  for (const auto bond : mol.atomBonds(at)) {
+  for (auto *const bond : mol.atomBonds(at)) {
     if (!std::lround(bond->getValenceContrib(at))) {
       --deg;
     }
@@ -561,7 +561,7 @@ bool isAtomCandForArom(const Atom *at, const ElectronDonorType edon,
   if (nUnsaturations > 1) {
     unsigned int nMult = 0;
     const auto &mol = at->getOwningMol();
-    for (const auto bond : mol.atomBonds(at)) {
+    for (auto *const bond : mol.atomBonds(at)) {
       switch (bond->getBondType()) {
         case Bond::SINGLE:
         case Bond::AROMATIC:
@@ -592,7 +592,7 @@ bool isAtomCandForArom(const Atom *at, const ElectronDonorType edon,
 
   if (!allowExocyclicMultipleBonds) {
     const auto &mol = at->getOwningMol();
-    for (const auto bond : mol.atomBonds(at)) {
+    for (auto *const bond : mol.atomBonds(at)) {
       if ((bond->getBondType() == Bond::DOUBLE ||
            bond->getBondType() == Bond::TRIPLE) &&
           !queryIsBondInRing(bond)) {
@@ -639,7 +639,7 @@ ElectronDonorType getAtomDonorTypeArom(
       // external multiple bond this electron will not be available
       // for aromaticity if this atom is bonded to a more electro
       // negative atom
-      const auto at2 = mol.getAtomWithIdx(who);
+      const auto *const at2 = mol.getAtomWithIdx(who);
       if (exocyclicBondsStealElectrons &&
           PeriodicTable::getTable()->moreElectroNegative(at2->getAtomicNum(),
                                                          at->getAtomicNum())) {
@@ -663,7 +663,7 @@ ElectronDonorType getAtomDonorTypeArom(
       // if there is an incident multiple bond with an element that
       // is more electronegative than the this atom, count one less
       // electron
-      const auto at2 = mol.getAtomWithIdx(who);
+      const auto *const at2 = mol.getAtomWithIdx(who);
       if (exocyclicBondsStealElectrons &&
           PeriodicTable::getTable()->moreElectroNegative(at2->getAtomicNum(),
                                                          at->getAtomicNum())) {
@@ -684,7 +684,7 @@ namespace RDKit {
 namespace MolOps {
 bool isBondOrderQuery(const Bond *bond) {
   if (bond->hasQuery()) {
-    auto q = dynamic_cast<const QueryBond *>(bond)->getQuery();
+    auto *q = dynamic_cast<const QueryBond *>(bond)->getQuery();
     // complex bond type queries are also bond order queries!
     if (q->getTypeLabel() == "BondOrder" ||
         QueryOps::hasComplexBondTypeQuery(*q)) {
@@ -707,7 +707,7 @@ int countAtomElec(const Atom *at) {
   int degree = at->getDegree() + at->getTotalNumHs();
 
   const auto &mol = at->getOwningMol();
-  for (const auto bond : mol.atomBonds(at)) {
+  for (auto *const bond : mol.atomBonds(at)) {
     // don't count bonds that aren't actually contributing to the valence here:
     // if the bond is "real" (not undefined or zero), it always contributes to
     // valence/degree, and in case the bond is a query bond with no order, we
@@ -769,7 +769,7 @@ int mdlAromaticityHelper(RWMol &mol, const RingInfo::RingsView &srings) {
     bool allDummy = true;
 
     for (auto firstIdx : sring) {
-      const auto at = mol.getAtomWithIdx(firstIdx);
+      auto *const at = mol.getAtomWithIdx(firstIdx);
 
       if (allDummy && at->getAtomicNum() != 0) {
         allDummy = false;
@@ -816,7 +816,7 @@ int mdlAromaticityHelper(RWMol &mol, const RingInfo::RingsView &srings) {
 
   std::vector<Bond *> bondsByIdx;
   bondsByIdx.reserve(mol.getNumBonds());
-  for (const auto b : mol.bonds()) {
+  for (auto *const b : mol.bonds()) {
     bondsByIdx.push_back(b);
   }
 
@@ -836,7 +836,7 @@ int mmff94AromaticityHelper(RWMol &mol, const RingInfo::RingsView &srings) {
   // set aromaticity as done in MMFF94 init
   if (!mol.hasProp(common_properties::_MMFFSanitized)) {
     bool isAromaticSet = false;
-    for (const auto atom : mol.atoms()) {
+    for (auto *const atom : mol.atoms()) {
       if (atom->getIsAromatic()) {
         isAromaticSet = true;
         break;
@@ -853,7 +853,7 @@ int mmff94AromaticityHelper(RWMol &mol, const RingInfo::RingsView &srings) {
   int narom = 1;
   for (const auto sring : srings) {
     bool isAromRing = true;
-    for (auto &aid : sring) {
+    for (const auto &aid : sring) {
       Atom *atom = mol.getAtomWithIdx(aid);
       if (!atom->getIsAromatic()) {
         isAromRing = false;
@@ -894,7 +894,7 @@ int aromaticityHelper(RWMol &mol, const RingInfo::RingsView &srings,
     bool allAromatic = true;
     bool allDummy = true;
     for (auto firstIdx : sring) {
-      const auto at = mol.getAtomWithIdx(firstIdx);
+      auto *const at = mol.getAtomWithIdx(firstIdx);
 
       if (allDummy && !isAtomDummy(at)) {
         allDummy = false;
@@ -946,7 +946,7 @@ int aromaticityHelper(RWMol &mol, const RingInfo::RingsView &srings,
 
   std::vector<Bond *> bondsByIdx;
   bondsByIdx.reserve(mol.getNumBonds());
-  for (auto b : mol.bonds()) {
+  for (auto *b : mol.bonds()) {
     bondsByIdx.push_back(b);
   }
 
