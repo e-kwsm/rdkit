@@ -59,9 +59,9 @@ class RDKIT_DISTGEOMETRY_EXPORT ChiralSet {
     d_volumeUpperBound = upperVolBound;
   }
 
-  inline double getUpperVolumeBound() const { return d_volumeUpperBound; }
+  double getUpperVolumeBound() const { return d_volumeUpperBound; }
 
-  inline double getLowerVolumeBound() const { return d_volumeLowerBound; }
+  double getLowerVolumeBound() const { return d_volumeLowerBound; }
 };
 
 using ChiralSetPtr = std::shared_ptr<ChiralSet>;
