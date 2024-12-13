@@ -1493,9 +1493,8 @@ HydrogenType isQueryH(const Atom *atom, bool warn = true) {
               << std::endl;
         }
         return HydrogenType::UnMergableQueryHydrogen;
-      } else {
-        return HydrogenType::QueryHydrogen;
       }
+        return HydrogenType::QueryHydrogen;
     }
   }
   return HydrogenType::NotAHydrogen;
