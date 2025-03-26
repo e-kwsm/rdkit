@@ -118,7 +118,7 @@ struct wrap_maewriter {
               python::arg("props_list") = std::vector<std::string>()),
              "returns the Maestro ct block text for a molecule")
         .staticmethod("GetText");
-  };
+  }
 };
 }  // namespace RDKit
 
