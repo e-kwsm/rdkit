@@ -381,7 +381,8 @@ SynthonSpaceSearch::SearchResults shapeSearch_helper_3(
   SynthonSpaceSearch::SearchResults results;
   {
     NOGIL gil;
-    results = self.shapeSearch(query, params.searchParams, startLine, finishLine);
+    results =
+        self.shapeSearch(query, params.searchParams, startLine, finishLine);
   }
   if (results.getCancelled()) {
     PyErr_SetString(PyExc_KeyboardInterrupt, "ShapeSearch cancelled");

@@ -922,7 +922,7 @@ class MrvTests {
     return;
   }
 
-    void testLargeScsrToMarvin() {
+  void testLargeScsrToMarvin() {
     BOOST_LOG(rdInfoLog) << "testing marvin generation from a large SCSR mol"
                          << std::endl;
 

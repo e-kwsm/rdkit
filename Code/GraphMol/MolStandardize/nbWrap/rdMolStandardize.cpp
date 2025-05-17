@@ -54,12 +54,11 @@ RDKit::ROMol *msHelper(
 RDKit::ROMol *cleanupHelper(
     const std::optional<RDKit::ROMol *> &mol,
     const std::optional<RDKit::MolStandardize::CleanupParameters *> &params) {
-  return msHelper(
-      mol, params,
-      static_cast<
-          RDKit::RWMol *(*)(const RDKit::RWMol *,
-                            const RDKit::MolStandardize::CleanupParameters &)>(
-          RDKit::MolStandardize::cleanup));
+  return msHelper(mol, params,
+                  static_cast<RDKit::RWMol *(*)(
+                      const RDKit::RWMol *,
+                      const RDKit::MolStandardize::CleanupParameters &)>(
+                      RDKit::MolStandardize::cleanup));
 }
 
 RDKit::ROMol *normalizeHelper(
@@ -547,11 +546,12 @@ the standardized canonical tautomer of the molecule)DOC",
         "numThreads"_a, "params"_a = nb::none(), "skipStandardize"_a = false,
         "Generates the largest fragment in place for multiple molecules");
 
-  m.def("StereoParent", stereoParentHelper, nb::arg("mol").none(),
-        "params"_a = nb::none(), "skipStandardize"_a = false,
-        R"DOC(Returns the stereo parent of a given molecule. The stereo parent is
+  m.def(
+      "StereoParent", stereoParentHelper, nb::arg("mol").none(),
+      "params"_a = nb::none(), "skipStandardize"_a = false,
+      R"DOC(Returns the stereo parent of a given molecule. The stereo parent is
 the standardized molecule with all stereochemistry removed)DOC",
-        nb::rv_policy::take_ownership);
+      nb::rv_policy::take_ownership);
   m.def("StereoParentInPlace", stereoParentInPlaceHelper, "mol"_a,
         "params"_a = nb::none(), "skipStandardize"_a = false,
         "Generates the stereo parent in place");

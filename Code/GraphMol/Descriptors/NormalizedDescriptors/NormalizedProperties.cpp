@@ -219,19 +219,23 @@ const std::vector<std::string> &getNormalizedDescriptorNames() {
     std::sort(frags.begin(), frags.end());
     res.insert(res.end(), frags.begin(), frags.end());
 
-    // Prune unregistered entities (this is normally needed if EIGEN isn't available)
+    // Prune unregistered entities (this is normally needed if EIGEN isn't
+    // available)
     //  Force registration of properties if not already done
-    auto available = Descriptors::Properties::getAvailableProperties(); 
-                                                                       
+    auto available = Descriptors::Properties::getAvailableProperties();
+
     std::unordered_set<std::string> lookup(available.begin(), available.end());
     std::erase_if(res, [&lookup](const std::string &x) {
       bool found = lookup.contains(getPropertyName(x));
-      if(!found) {
-	BOOST_LOG(rdWarningLog) << std::string("NormalizedDescriptors: unregistered descriptor skipped ") << getPropertyName(x);
+      if (!found) {
+        BOOST_LOG(rdWarningLog)
+            << std::string(
+                   "NormalizedDescriptors: unregistered descriptor skipped ")
+            << getPropertyName(x);
       }
       return !found;
     });
-    
+
     return res;
   }();
 

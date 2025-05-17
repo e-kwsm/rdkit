@@ -50,8 +50,7 @@ bool isAtomConjugCand(const Atom *at) {
   return res;
 }
 
-void markConjAtomBonds(Atom *at,
-                       const std::span<const ConjAtomInfo> atomInfo) {
+void markConjAtomBonds(Atom *at, const std::span<const ConjAtomInfo> atomInfo) {
   PRECONDITION(at, "bad atom");
   const auto &info = atomInfo[at->getIdx()];
   if (!info.isCandidate) {
@@ -164,7 +163,6 @@ void setConjugation(ROMol &mol) {
             isCandidate ? atom->getDegree() + atom->getTotalNumHs() : 0u,
             isCandidate};
       });
-
 
   // loop over each atom and check if the bonds connecting to it can
   // be conjugated

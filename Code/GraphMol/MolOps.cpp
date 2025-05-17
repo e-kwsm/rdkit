@@ -372,8 +372,7 @@ void cleanUpOrganometallics(RWMol &mol) {
 }
 
 namespace {
-void adjustHs(RWMol &mol,
-              const boost::dynamic_bitset<> *atomsToAdjust) {
+void adjustHs(RWMol &mol, const boost::dynamic_bitset<> *atomsToAdjust) {
   //
   //  Go through and adjust the number of implicit and explicit Hs
   //  on each atom in the molecule.
@@ -562,7 +561,7 @@ bool checkBond(RWMol &mol, Bond *bond, MolOps::Hybridizations &hybs) {
       // because they can be linking actual atropisomeric portions
       (ri->numBondRings(bond->getIdx()) > 0 &&
        ri->minBondRingSize(bond->getIdx()) <
-           Chirality::minRingSizeForDoubleBondStereo )) {
+           Chirality::minRingSizeForDoubleBondStereo)) {
     bond->setStereo(Bond::BondStereo::STEREONONE);
     return true;
   }
@@ -653,9 +652,8 @@ void sanitizeMol(RWMol &mol, unsigned int &operationThatFailed,
       (sanitizeOps & (SANITIZE_KEKULIZE | SANITIZE_SETAROMATICITY));
   boost::dynamic_bitset<> atomsToAdjustHs(
       trackAromaticAtomsForAdjustHs ? mol.getNumAtoms() : 0);
-  const bool needsKekulization =
-      !trackAromaticAtomsForAdjustHs ||
-      includeAromaticAtoms(mol, atomsToAdjustHs);
+  const bool needsKekulization = !trackAromaticAtomsForAdjustHs ||
+                                 includeAromaticAtoms(mol, atomsToAdjustHs);
 
   // kekulizations
   operationThatFailed = SANITIZE_KEKULIZE;

@@ -48,8 +48,8 @@ namespace Descriptors {
 //! What computeProperties() does when a PropertyFunctor calculation
 //! throws a std::exception (std::bad_alloc is always rethrown)
 enum class PropertyFailureMode {
-  THROW,          //!< rethrow to the caller once all workers have finished
-  DEFAULT_ZERO,   //!< use 0.0 for that value
+  THROW,         //!< rethrow to the caller once all workers have finished
+  DEFAULT_ZERO,  //!< use 0.0 for that value
   DEFAULT_NAN    //!< use NaN for that value
 };
 

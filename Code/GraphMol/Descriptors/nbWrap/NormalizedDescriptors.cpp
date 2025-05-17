@@ -52,16 +52,16 @@ nb::tuple getFractions(const CumulativeHistogram &table) {
   return toTuple(table.getFractions());
 }
 
-std::shared_ptr<const CumulativeHistogram> getTableByName(const HistogramSet &tables,
-                                                    const std::string &name) {
+std::shared_ptr<const CumulativeHistogram> getTableByName(
+    const HistogramSet &tables, const std::string &name) {
   return tables.getTable(name);
 }
 
-std::shared_ptr<const CumulativeHistogram> getTableByIndex(const HistogramSet &tables,
-                                                     size_t idx) {
+std::shared_ptr<const CumulativeHistogram> getTableByIndex(
+    const HistogramSet &tables, size_t idx) {
   return tables.getTable(idx);
 }
-  
+
 void addTableHelper(HistogramSet &tables, const std::string &name,
                     std::shared_ptr<CumulativeHistogram> table,
                     const std::string &version) {
@@ -215,33 +215,40 @@ void wrap_normalizeddescriptors(nb::module_ &m) {
       "normalizes them with histogram tables.\n"
       "names defaults to GetNormalizedDescriptorNames() and tables to "
       "GetDefaultTables(). ComputeProperties returns normalized values;")
-    .def(nb::init<>())
-    .def("__init__", [](NormalizedProperties *self) {
-      new (self) NormalizedProperties(getNormalizedDescriptorNames(), getDefaultTables());
-    })
-    .def("__init__", [](NormalizedProperties *self,
-			const std::vector<std::string> &names) {
-      new (self) NormalizedProperties(names, getDefaultTables());
-    }, "names"_a)
-    .def("__init__", [](NormalizedProperties *self,
-			const std::vector<std::string> &names, const HistogramSet &tables) {
-      new (self) NormalizedProperties(names, tables);
-    },
-	 "names"_a, "tables"_a = nb::none())
-    .def("ComputeRawProperties", computeRawHelper, "mol"_a,
-	 "returns the unnormalized descriptor values; failures are nan")
-    .def("GetTables", &NormalizedProperties::getTables)
-    .def("GetTableVersions", &NormalizedProperties::getTableVersions,
-         "returns the version of the descriptor each table was made with, "
-         "in GetPropertyNames() order; empty for descriptors without a "
-         "table")
-    .def("GetOutdatedTables", &NormalizedProperties::getOutdatedTables,
-         "returns the descriptors whose table was made with a different "
-         "version of the descriptor than GetPropertyVersions() gives");
-  
+      .def(nb::init<>())
+      .def("__init__",
+           [](NormalizedProperties *self) {
+             new (self) NormalizedProperties(getNormalizedDescriptorNames(),
+                                             getDefaultTables());
+           })
+      .def(
+          "__init__",
+          [](NormalizedProperties *self,
+             const std::vector<std::string> &names) {
+            new (self) NormalizedProperties(names, getDefaultTables());
+          },
+          "names"_a)
+      .def(
+          "__init__",
+          [](NormalizedProperties *self, const std::vector<std::string> &names,
+             const HistogramSet &tables) {
+            new (self) NormalizedProperties(names, tables);
+          },
+          "names"_a, "tables"_a = nb::none())
+      .def("ComputeRawProperties", computeRawHelper, "mol"_a,
+           "returns the unnormalized descriptor values; failures are nan")
+      .def("GetTables", &NormalizedProperties::getTables)
+      .def("GetTableVersions", &NormalizedProperties::getTableVersions,
+           "returns the version of the descriptor each table was made with, "
+           "in GetPropertyNames() order; empty for descriptors without a "
+           "table")
+      .def("GetOutdatedTables", &NormalizedProperties::getOutdatedTables,
+           "returns the descriptors whose table was made with a different "
+           "version of the descriptor than GetPropertyVersions() gives");
+
   m.def("GetPropertyName", getPropertyName, "name"_a,
-              "returns the name of the rdMolDescriptors property that computes "
-              "a descriptor, e.g. 'exactmw' for 'ExactMolWt'");
+        "returns the name of the rdMolDescriptors property that computes "
+        "a descriptor, e.g. 'exactmw' for 'ExactMolWt'");
 
   m.def("GetDefaultTablePath", getDefaultTablePath,
         "returns the path of the default histogram tables");

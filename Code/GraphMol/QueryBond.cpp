@@ -31,8 +31,8 @@ QueryBond &QueryBond::operator=(const QueryBond &other) {
     return *this;
   }
   // copy first so a throwing copy leaves dp_query intact
-  std::unique_ptr<QUERYBOND_QUERY> query(
-      other.dp_query ? other.dp_query->copy() : nullptr);
+  std::unique_ptr<QUERYBOND_QUERY> query(other.dp_query ? other.dp_query->copy()
+                                                        : nullptr);
   // FIX: should we copy molecule ownership?  I don't think so.
   // FIX: how to deal with atom indices?
   dp_mol = nullptr;

@@ -48,13 +48,13 @@ python::tuple getFractions(const CumulativeHistogram &table) {
   return toTuple(table.getFractions());
 }
 
-std::shared_ptr<const CumulativeHistogram> getTableByName(const HistogramSet &tables,
-                                                    const std::string &name) {
+std::shared_ptr<const CumulativeHistogram> getTableByName(
+    const HistogramSet &tables, const std::string &name) {
   return tables.getTable(name);
 }
 
-std::shared_ptr<const CumulativeHistogram> getTableByIndex(const HistogramSet &tables,
-                                                     size_t idx) {
+std::shared_ptr<const CumulativeHistogram> getTableByIndex(
+    const HistogramSet &tables, size_t idx) {
   return tables.getTable(idx);
 }
 
@@ -155,14 +155,15 @@ double normalizeWithDefaults(const std::string &name, double value) {
 }
 
 template <typename T>
-  struct ConstSharedPtrToPython {
-    static PyObject* convert(const std::shared_ptr<const T>& ptr) {
-      // Cast away constness and convert using the registered shared_ptr<T> converter
-      std::shared_ptr<T> non_const_ptr = std::const_pointer_cast<T>(ptr);
-      return boost::python::incref(boost::python::object(non_const_ptr).ptr());
-    }
+struct ConstSharedPtrToPython {
+  static PyObject *convert(const std::shared_ptr<const T> &ptr) {
+    // Cast away constness and convert using the registered shared_ptr<T>
+    // converter
+    std::shared_ptr<T> non_const_ptr = std::const_pointer_cast<T>(ptr);
+    return boost::python::incref(boost::python::object(non_const_ptr).ptr());
+  }
 };
-  
+
 }  // namespace
 
 // histogram normalization of molecular descriptors, a port of the
@@ -190,13 +191,13 @@ void wrap_normalizeddescriptors() {
       .def("GetEdges", getEdges, python::arg("self"))
       .def("GetFractions", getFractions, python::arg("self"));
 
-
-
   // convert to non-const for python
-  python::to_python_converter<std::shared_ptr<const CumulativeHistogram>, ConstSharedPtrToPython<CumulativeHistogram>>();
+  python::to_python_converter<std::shared_ptr<const CumulativeHistogram>,
+                              ConstSharedPtrToPython<CumulativeHistogram>>();
   // Allow non-const to be converted to const when adding tables
-  python::implicitly_convertible<std::shared_ptr<CumulativeHistogram>, std::shared_ptr<const CumulativeHistogram>>();
-  
+  python::implicitly_convertible<std::shared_ptr<CumulativeHistogram>,
+                                 std::shared_ptr<const CumulativeHistogram>>();
+
   python::class_<HistogramSet>(
       "HistogramSet",
       "A collection of histogram tables keyed by descriptor name",

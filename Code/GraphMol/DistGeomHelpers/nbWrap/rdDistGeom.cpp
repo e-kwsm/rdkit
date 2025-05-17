@@ -143,8 +143,7 @@ static int EmbedMolecule(ROMol &mol, unsigned int maxAttempts, int seed,
   return res;
 }
 
-static int EmbedMolecule2(ROMol &mol,
-                          DGeomHelpers::EmbedParameters &params) {
+static int EmbedMolecule2(ROMol &mol, DGeomHelpers::EmbedParameters &params) {
   int res;
   {
     nb::gil_scoped_release release;
@@ -223,8 +222,8 @@ static INT_VECT EmbedMultipleConfs2(ROMol &mol, unsigned int numConfs,
 
 static nb::ndarray<nb::numpy, double, nb::ndim<2>> getMolBoundsMatrix2(
     const ROMol &mol, const DGeomHelpers::EmbedParameters &params,
-    bool doTriangleSmoothing, bool scaleVDW, bool set15bounds,
-    bool set14bounds, bool set13bounds) {
+    bool doTriangleSmoothing, bool scaleVDW, bool set15bounds, bool set14bounds,
+    bool set13bounds) {
   unsigned int nats = mol.getNumAtoms();
   DistGeom::BoundsMatPtr mat(new DistGeom::BoundsMatrix(nats));
   DGeomHelpers::initBoundsMat(mat);

@@ -33,12 +33,11 @@ RDKit::ROMol *msHelper(const RDKit::ROMol *mol, python::object params,
 }
 
 RDKit::ROMol *cleanupHelper(const RDKit::ROMol *mol, python::object params) {
-  return msHelper(
-      mol, params,
-      static_cast<
-          RDKit::RWMol *(*)(const RDKit::RWMol *,
-                            const RDKit::MolStandardize::CleanupParameters &)>(
-          RDKit::MolStandardize::cleanup));
+  return msHelper(mol, params,
+                  static_cast<RDKit::RWMol *(*)(
+                      const RDKit::RWMol *,
+                      const RDKit::MolStandardize::CleanupParameters &)>(
+                      RDKit::MolStandardize::cleanup));
 }
 
 RDKit::ROMol *normalizeHelper(const RDKit::ROMol *mol, python::object params) {

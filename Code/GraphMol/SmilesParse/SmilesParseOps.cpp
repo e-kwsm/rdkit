@@ -735,9 +735,9 @@ void printSyntaxErrorMessage(std::string_view input,
 
   BOOST_LOG(rdErrorLog) << input_type << " Parse Error: " << err_message
                         << " while parsing: " << input << std::endl;
-  BOOST_LOG(rdErrorLog)
-      << input_type << " Parse Error: check for mistakes around position "
-      << bad_token_position << ":" << std::endl;
+  BOOST_LOG(rdErrorLog) << input_type
+                        << " Parse Error: check for mistakes around position "
+                        << bad_token_position << ":" << std::endl;
   BOOST_LOG(rdErrorLog) << truncate_input(input, bad_token_position - 1)
                         << std::endl;
   BOOST_LOG(rdErrorLog) << std::string(num_dashes, '~') << "^" << std::endl;

@@ -318,8 +318,7 @@ double failedValue(const PropertyFunctor &prop) {
 // that are elements of it
 class PropertyCalculator {
  public:
-  PropertyCalculator(const ROMol &mol)
-    : d_mol(mol) {}
+  PropertyCalculator(const ROMol &mol) : d_mol(mol) {}
 
   double operator()(const PropertyFunctor &prop) {
     auto vecProp = dynamic_cast<const VectorElementPropertyFunctor *>(&prop);
@@ -373,7 +372,6 @@ class PropertyCalculator {
 }  // namespace
 
 std::vector<double> Properties::computeValues(const RDKit::ROMol &mol) const {
-
   PropertyCalculator calc(mol);
   std::vector<double> res;
   res.reserve(m_properties.size());

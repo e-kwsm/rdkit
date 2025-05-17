@@ -5484,9 +5484,7 @@ using CountedBondQuery = CountedQuery<QueryBond::QUERYBOND_QUERY>;
 template <typename QueryType>
 class ThrowingCopyQuery : public QueryType {
  public:
-  QueryType *copy() const override {
-    throw std::runtime_error("copy failed");
-  }
+  QueryType *copy() const override { throw std::runtime_error("copy failed"); }
 };
 }  // namespace
 
@@ -5675,8 +5673,7 @@ class CountedMonomerInfo : public AtomMonomerInfo {
   CountedMonomerInfo() : AtomMonomerInfo(AtomMonomerInfo::OTHER, "counted") {
     ++live;
   }
-  CountedMonomerInfo(const CountedMonomerInfo &other)
-      : AtomMonomerInfo(other) {
+  CountedMonomerInfo(const CountedMonomerInfo &other) : AtomMonomerInfo(other) {
     ++live;
   }
   ~CountedMonomerInfo() override { --live; }

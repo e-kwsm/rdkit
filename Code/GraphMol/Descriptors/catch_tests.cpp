@@ -1376,11 +1376,13 @@ TEST_CASE("computePropertiesForMols failure modes", "[2D][Properties]") {
   SECTION("computeProperties rethrows for THROW and bad_alloc") {
     auto m = "CC"_smiles;
     REQUIRE(m);
-    PropertiesFromFunctors throwing({boost::shared_ptr<
-        Descriptors::PropertyFunctor>(new ThrowModeProperty)});
+    PropertiesFromFunctors throwing(
+        {boost::shared_ptr<Descriptors::PropertyFunctor>(
+            new ThrowModeProperty)});
     CHECK_THROWS_AS(throwing.computeProperties(*m), ValueErrorException);
-    PropertiesFromFunctors badAlloc({boost::shared_ptr<
-        Descriptors::PropertyFunctor>(new BadAllocProperty)});
+    PropertiesFromFunctors badAlloc(
+        {boost::shared_ptr<Descriptors::PropertyFunctor>(
+            new BadAllocProperty)});
     CHECK_THROWS_AS(badAlloc.computeProperties(*m), std::bad_alloc);
   }
 

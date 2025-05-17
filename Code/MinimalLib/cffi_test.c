@@ -107,11 +107,11 @@ static const char quinoline_scaffold[] =
   6  1  1  0  0  0  0\n\
 M  END\n";
 
-static const char quinoline_mrv[] = 
-  "<?xml version=\"1.0\" encoding=\"utf-8\"?><cml xmlns=\"http://www.chemaxon.com\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.chemaxon.com http://www.chemaxon.com/marvin/schema/mrvSchema_20_20_0.xsd\"><MDocument><MChemicalStruct><molecule molID=\"m1\"><atomArray><atom id=\"a1\" elementType=\"N\" x2=\"-8.1001\" y2=\"2.8219\"/><atom id=\"a2\" elementType=\"C\" x2=\"-8.8145\" y2=\"2.4094\"/><atom id=\"a3\" elementType=\"C\" x2=\"-8.8145\" y2=\"1.5843\"/><atom id=\"a4\" elementType=\"C\" x2=\"-8.1001\" y2=\"1.1718\"/><atom id=\"a5\" elementType=\"C\" x2=\"-7.3856\" y2=\"1.5843\"/><atom id=\"a6\" elementType=\"C\" x2=\"-7.3856\" y2=\"2.4094\"/><atom id=\"a7\" elementType=\"C\" x2=\"-6.6711\" y2=\"1.1718\"/><atom id=\"a8\" elementType=\"C\" x2=\"-5.9566\" y2=\"1.5842\"/><atom id=\"a9\" elementType=\"C\" x2=\"-5.9566\" y2=\"2.4092\"/><atom id=\"a10\" elementType=\"C\" x2=\"-6.6711\" y2=\"2.8218\"/></atomArray><bondArray><bond id=\"b1\" atomRefs2=\"a2 a3\" order=\"1\"/><bond id=\"b2\" atomRefs2=\"a3 a4\" order=\"2\"/><bond id=\"b3\" atomRefs2=\"a4 a5\" order=\"1\"/><bond id=\"b4\" atomRefs2=\"a5 a6\" order=\"1\"/><bond id=\"b5\" atomRefs2=\"a7 a8\" order=\"1\"/><bond id=\"b6\" atomRefs2=\"a8 a9\" order=\"2\"/><bond id=\"b7\" atomRefs2=\"a9 a10\" order=\"1\"/><bond id=\"b8\" atomRefs2=\"a5 a7\" order=\"2\"/><bond id=\"b9\" atomRefs2=\"a10 a6\" order=\"2\"/><bond id=\"b10\" atomRefs2=\"a1 a2\" order=\"2\"/><bond id=\"b11\" atomRefs2=\"a6 a1\" order=\"1\"/></bondArray></molecule></MChemicalStruct></MDocument></cml>";
+static const char quinoline_mrv[] =
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?><cml xmlns=\"http://www.chemaxon.com\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.chemaxon.com http://www.chemaxon.com/marvin/schema/mrvSchema_20_20_0.xsd\"><MDocument><MChemicalStruct><molecule molID=\"m1\"><atomArray><atom id=\"a1\" elementType=\"N\" x2=\"-8.1001\" y2=\"2.8219\"/><atom id=\"a2\" elementType=\"C\" x2=\"-8.8145\" y2=\"2.4094\"/><atom id=\"a3\" elementType=\"C\" x2=\"-8.8145\" y2=\"1.5843\"/><atom id=\"a4\" elementType=\"C\" x2=\"-8.1001\" y2=\"1.1718\"/><atom id=\"a5\" elementType=\"C\" x2=\"-7.3856\" y2=\"1.5843\"/><atom id=\"a6\" elementType=\"C\" x2=\"-7.3856\" y2=\"2.4094\"/><atom id=\"a7\" elementType=\"C\" x2=\"-6.6711\" y2=\"1.1718\"/><atom id=\"a8\" elementType=\"C\" x2=\"-5.9566\" y2=\"1.5842\"/><atom id=\"a9\" elementType=\"C\" x2=\"-5.9566\" y2=\"2.4092\"/><atom id=\"a10\" elementType=\"C\" x2=\"-6.6711\" y2=\"2.8218\"/></atomArray><bondArray><bond id=\"b1\" atomRefs2=\"a2 a3\" order=\"1\"/><bond id=\"b2\" atomRefs2=\"a3 a4\" order=\"2\"/><bond id=\"b3\" atomRefs2=\"a4 a5\" order=\"1\"/><bond id=\"b4\" atomRefs2=\"a5 a6\" order=\"1\"/><bond id=\"b5\" atomRefs2=\"a7 a8\" order=\"1\"/><bond id=\"b6\" atomRefs2=\"a8 a9\" order=\"2\"/><bond id=\"b7\" atomRefs2=\"a9 a10\" order=\"1\"/><bond id=\"b8\" atomRefs2=\"a5 a7\" order=\"2\"/><bond id=\"b9\" atomRefs2=\"a10 a6\" order=\"2\"/><bond id=\"b10\" atomRefs2=\"a1 a2\" order=\"2\"/><bond id=\"b11\" atomRefs2=\"a6 a1\" order=\"1\"/></bondArray></molecule></MChemicalStruct></MDocument></cml>";
 
-static const char quinoline_cdxml[] = 
-"<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<!DOCTYPE CDXML SYSTEM \"https://static.chemistry.revvitycloud.com/cdxml/CDXML.dtd\" >\n<CDXML\n id=\"1\"\n BondLength=\"\"\n><page\n id=\"2\"\n><fragment\n id=\"3\"\n><n\n id=\"4\"\n p=\"-282.76 -98.51\"\n Element=\"7\"\n/><n\n id=\"5\"\n p=\"-307.70 -84.11\"\n/><n\n id=\"6\"\n p=\"-307.70 -55.31\"\n/><n\n id=\"7\"\n p=\"-282.76 -40.91\"\n/><n\n id=\"8\"\n p=\"-257.82 -55.31\"\n/><n\n id=\"9\"\n p=\"-257.82 -84.11\"\n/><n\n id=\"10\"\n p=\"-232.88 -40.91\"\n/><n\n id=\"11\"\n p=\"-207.94 -55.30\"\n/><n\n id=\"12\"\n p=\"-207.94 -84.10\"\n/><n\n id=\"13\"\n p=\"-232.88 -98.50\"\n/><b\n id=\"14\"\n B=\"5\"\n E=\"6\"\n/><b\n id=\"15\"\n B=\"6\"\n E=\"7\"\n Order=\"2\"\n/><b\n id=\"16\"\n B=\"7\"\n E=\"8\"\n/><b\n id=\"17\"\n B=\"8\"\n E=\"9\"\n/><b\n id=\"18\"\n B=\"10\"\n E=\"11\"\n/><b\n id=\"19\"\n B=\"11\"\n E=\"12\"\n Order=\"2\"\n/><b\n id=\"20\"\n B=\"12\"\n E=\"13\"\n/><b\n id=\"21\"\n B=\"8\"\n E=\"10\"\n Order=\"2\"\n/><b\n id=\"22\"\n B=\"13\"\n E=\"9\"\n Order=\"2\"\n/><b\n id=\"23\"\n B=\"4\"\n E=\"5\"\n Order=\"2\"\n/><b\n id=\"24\"\n B=\"9\"\n E=\"4\"\n/></fragment></page></CDXML>";
+static const char quinoline_cdxml[] =
+    "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<!DOCTYPE CDXML SYSTEM \"https://static.chemistry.revvitycloud.com/cdxml/CDXML.dtd\" >\n<CDXML\n id=\"1\"\n BondLength=\"\"\n><page\n id=\"2\"\n><fragment\n id=\"3\"\n><n\n id=\"4\"\n p=\"-282.76 -98.51\"\n Element=\"7\"\n/><n\n id=\"5\"\n p=\"-307.70 -84.11\"\n/><n\n id=\"6\"\n p=\"-307.70 -55.31\"\n/><n\n id=\"7\"\n p=\"-282.76 -40.91\"\n/><n\n id=\"8\"\n p=\"-257.82 -55.31\"\n/><n\n id=\"9\"\n p=\"-257.82 -84.11\"\n/><n\n id=\"10\"\n p=\"-232.88 -40.91\"\n/><n\n id=\"11\"\n p=\"-207.94 -55.30\"\n/><n\n id=\"12\"\n p=\"-207.94 -84.10\"\n/><n\n id=\"13\"\n p=\"-232.88 -98.50\"\n/><b\n id=\"14\"\n B=\"5\"\n E=\"6\"\n/><b\n id=\"15\"\n B=\"6\"\n E=\"7\"\n Order=\"2\"\n/><b\n id=\"16\"\n B=\"7\"\n E=\"8\"\n/><b\n id=\"17\"\n B=\"8\"\n E=\"9\"\n/><b\n id=\"18\"\n B=\"10\"\n E=\"11\"\n/><b\n id=\"19\"\n B=\"11\"\n E=\"12\"\n Order=\"2\"\n/><b\n id=\"20\"\n B=\"12\"\n E=\"13\"\n/><b\n id=\"21\"\n B=\"8\"\n E=\"10\"\n Order=\"2\"\n/><b\n id=\"22\"\n B=\"13\"\n E=\"9\"\n Order=\"2\"\n/><b\n id=\"23\"\n B=\"4\"\n E=\"5\"\n Order=\"2\"\n/><b\n id=\"24\"\n B=\"9\"\n E=\"4\"\n/></fragment></page></CDXML>";
 
 void find_wedged_bonds(char *molblock, int *have1, int *have6) {
   molblock = strdup(molblock);
@@ -214,7 +214,8 @@ static int molblock_has_wedge_lines(const char *molblock,
   assert(dup);
   for (char *line = strtok(dup, "\n"); line; line = strtok(NULL, "\n")) {
     int a1 = 0, a2 = 0, btype = 0, bdir = 0;
-    if (sscanf(line, "%d %d %d %d", &a1, &a2, &btype, &bdir) == 4 && bdir != 0) {
+    if (sscanf(line, "%d %d %d %d", &a1, &a2, &btype, &bdir) == 4 &&
+        bdir != 0) {
       if (!strstr(molblock, line)) {
         free(dup);
         return 0;
@@ -523,7 +524,6 @@ M  END",
   free(osmi);
 
   free(pkl);
-
 
   pkl = NULL;
   printf("  done\n");
@@ -2623,9 +2623,7 @@ void test_relabel_mapped_dummies() {
   char *smiles;
   mpkl = get_mol("c1cc([4*:2])c([3*:1])cn1", &mpkl_size, "");
   smiles = get_cxsmiles(mpkl, mpkl_size, NULL);
-  assert(!strcmp(
-      smiles,
-      "c1cc([4*:2])c([3*:1])cn1"));
+  assert(!strcmp(smiles, "c1cc([4*:2])c([3*:1])cn1"));
   free(smiles);
   free(mpkl);
   mpkl = get_mol("c1cc([4*:2])c([3*:1])cn1", &mpkl_size,
@@ -2949,8 +2947,8 @@ M  END\n\
   for (i = 0; i < 3; ++i) {
     smarts = get_cxsmarts(mpkl, mpkl_size, empty_json[i]);
     assert(smarts);
-    assert(!strcmp(
-        smarts, "N-[C@&H1](-C(-O)=O)-C(-C)-C |atomProp:1.atomProp.1.234|"));
+    assert(!strcmp(smarts,
+                   "N-[C@&H1](-C(-O)=O)-C(-C)-C |atomProp:1.atomProp.1.234|"));
     free(smarts);
   }
   smarts = get_cxsmarts(mpkl, mpkl_size, "{\"doIsomericSmiles\":false}");
@@ -3074,8 +3072,7 @@ M  END\n\
   assert(mpkl && mpkl_size);
   char *stereo_smiles = get_smiles(mpkl, mpkl_size, NULL);
   assert(stereo_smiles);
-  assert(!strcmp(stereo_smiles,
-                 "N[C@H]1C[C@H]2C[C@@H]1[C@H](O)C2"));
+  assert(!strcmp(stereo_smiles, "N[C@H]1C[C@H]2C[C@@H]1[C@H](O)C2"));
   free(stereo_smiles);
   mpkl_copy = malloc(mpkl_size);
   assert(mpkl_copy);
@@ -3409,8 +3406,10 @@ void test_png_metadata() {
       "penicillin_amoxicillin_metadata.png";
   const char *PNG_COLCHICINE_AMOXICILLIN_METADATA =
       "colchicine_amoxicillin_metadata.png";
-  const char *COLCHICINE = "COc1cc2c(c(OC)c1OC)-c1ccc(OC)c(=O)cc1[C@@H](NC(C)=O)CC2";
-  const char *COLCHICINE_UNUSUAL_WEDGING = "\n\
+  const char *COLCHICINE =
+      "COc1cc2c(c(OC)c1OC)-c1ccc(OC)c(=O)cc1[C@@H](NC(C)=O)CC2";
+  const char *COLCHICINE_UNUSUAL_WEDGING =
+      "\n\
      RDKit          2D\n\
 \n\
  29 31  0  0  0  0  0  0  0  0999 V2000\n\
@@ -3540,8 +3539,8 @@ M  END\n";
       (char_type *)malloc(png_with_metadata_abspath_maxlen * sizeof(char_type));
   assert(png_with_metadata_abspath);
 #ifdef WIN32
-  _snwprintf(png_no_metadata_abspath, png_no_metadata_abspath_maxlen,
-             L"%s%s", rdbase, PNG_COLCHICINE_NO_METADATA);
+  _snwprintf(png_no_metadata_abspath, png_no_metadata_abspath_maxlen, L"%s%s",
+             rdbase, PNG_COLCHICINE_NO_METADATA);
   _snwprintf(png_with_metadata_abspath, png_with_metadata_abspath_maxlen,
              L"%s%s", rdbase, PNG_COLCHICINE_WITH_METADATA);
   hnd_no_metadata = _wfopen(png_no_metadata_abspath, L"rb");
@@ -3610,8 +3609,10 @@ M  END\n";
                               NULL, penicillin_pkl_sz, NULL));
   assert(!add_mol_to_png_blob(&png_no_metadata_blob, &png_no_metadata_blob_sz,
                               penicillin_pkl, 0, NULL));
-  assert(add_mol_to_png_blob(&png_no_metadata_blob, &png_no_metadata_blob_sz,
-                             penicillin_pkl, penicillin_pkl_sz, "{\"includePkl\":false,\"includeSmiles\":true,\"includeMol\":true}"));
+  assert(add_mol_to_png_blob(
+      &png_no_metadata_blob, &png_no_metadata_blob_sz, penicillin_pkl,
+      penicillin_pkl_sz,
+      "{\"includePkl\":false,\"includeSmiles\":true,\"includeMol\":true}"));
   hnd_with_metadata = fopen(PNG_PENICILLIN_METADATA, "wb");
   assert(hnd_with_metadata);
   assert(_write_png_blob(hnd_with_metadata, png_no_metadata_blob,
@@ -3634,14 +3635,14 @@ M  END\n";
   mpkl_array = NULL;
   mpkl_sz_array = NULL;
   assert(!get_mols_from_png_blob(png_with_metadata_blob,
-                                png_with_metadata_blob_sz, &mpkl_array,
-                                &mpkl_sz_array, ""));
-  assert(!get_mols_from_png_blob(png_with_metadata_blob,
-                                png_with_metadata_blob_sz, &mpkl_array,
-                                &mpkl_sz_array, "{\"includePkl\":true,\"includeSmiles\":true}"));
-  assert(get_mols_from_png_blob(png_with_metadata_blob,
-                                png_with_metadata_blob_sz, &mpkl_array,
-                                &mpkl_sz_array, "{\"includeSmiles\":true}") == 1);
+                                 png_with_metadata_blob_sz, &mpkl_array,
+                                 &mpkl_sz_array, ""));
+  assert(!get_mols_from_png_blob(
+      png_with_metadata_blob, png_with_metadata_blob_sz, &mpkl_array,
+      &mpkl_sz_array, "{\"includePkl\":true,\"includeSmiles\":true}"));
+  assert(get_mols_from_png_blob(
+             png_with_metadata_blob, png_with_metadata_blob_sz, &mpkl_array,
+             &mpkl_sz_array, "{\"includeSmiles\":true}") == 1);
   i = 0;
   while (mpkl_array[i]) {
     ++i;
@@ -3694,12 +3695,14 @@ M  END\n";
   assert(amoxicillin_pkl && amoxicillin_pkl_sz);
   assert(set_2d_coords(&amoxicillin_pkl, &amoxicillin_pkl_sz));
   assert(amoxicillin_pkl && amoxicillin_pkl_sz);
-  assert(add_mol_to_png_blob(&png_no_metadata_blob, &png_no_metadata_blob_sz,
-                             penicillin_pkl, penicillin_pkl_sz,
-                             "{\"includePkl\":false,\"includeMol\":true,\"CX_ALL_BUT_COORDS\":true}"));
-  assert(add_mol_to_png_blob(&png_no_metadata_blob, &png_no_metadata_blob_sz,
-                             amoxicillin_pkl, amoxicillin_pkl_sz,
-                             "{\"includePkl\":false,\"includeMol\":true,\"CX_ALL_BUT_COORDS\":true}"));
+  assert(add_mol_to_png_blob(
+      &png_no_metadata_blob, &png_no_metadata_blob_sz, penicillin_pkl,
+      penicillin_pkl_sz,
+      "{\"includePkl\":false,\"includeMol\":true,\"CX_ALL_BUT_COORDS\":true}"));
+  assert(add_mol_to_png_blob(
+      &png_no_metadata_blob, &png_no_metadata_blob_sz, amoxicillin_pkl,
+      amoxicillin_pkl_sz,
+      "{\"includePkl\":false,\"includeMol\":true,\"CX_ALL_BUT_COORDS\":true}"));
   hnd_with_metadata = fopen(PNG_PENICILLIN_AMOXICILLIN_METADATA, "wb");
   assert(hnd_with_metadata);
   assert(_write_png_blob(hnd_with_metadata, png_no_metadata_blob,
@@ -3733,9 +3736,10 @@ M  END\n";
   mpkl_array = NULL;
   mpkl_sz_array = NULL;
   assert(!get_mols_from_png_blob(png_no_metadata_blob, png_no_metadata_blob_sz,
-                                &mpkl_array, &mpkl_sz_array, ""));
+                                 &mpkl_array, &mpkl_sz_array, ""));
   assert(get_mols_from_png_blob(png_no_metadata_blob, png_no_metadata_blob_sz,
-                                &mpkl_array, &mpkl_sz_array, "{\"includeSmiles\":true}") == 2);
+                                &mpkl_array, &mpkl_sz_array,
+                                "{\"includeSmiles\":true}") == 2);
   i = 0;
   while (mpkl_array[i]) {
     ++i;
@@ -3868,21 +3872,20 @@ M  END\n";
   colchicine_pkl = get_mol(COLCHICINE, &colchicine_pkl_sz, "");
   assert(colchicine_pkl && colchicine_pkl_sz);
   memcpy(png_no_metadata_blob, png_no_metadata_blob2, png_no_metadata_blob2_sz);
-  assert(add_mol_to_png_blob(
-      &png_no_metadata_blob, &png_no_metadata_blob_sz, colchicine_pkl,
-      colchicine_pkl_sz, NULL));
-  assert(get_mol_from_png_blob(
-      png_no_metadata_blob, png_no_metadata_blob_sz, &mpkl, &mpkl_sz, NULL));
+  assert(add_mol_to_png_blob(&png_no_metadata_blob, &png_no_metadata_blob_sz,
+                             colchicine_pkl, colchicine_pkl_sz, NULL));
+  assert(get_mol_from_png_blob(png_no_metadata_blob, png_no_metadata_blob_sz,
+                               &mpkl, &mpkl_sz, NULL));
   assert(mpkl && mpkl_sz);
   assert(!has_coords(mpkl, mpkl_sz));
   free(mpkl);
   // use SMILES
   memcpy(png_no_metadata_blob, png_no_metadata_blob2, png_no_metadata_blob2_sz);
-  assert(add_mol_to_png_blob(
-      &png_no_metadata_blob, &png_no_metadata_blob_sz, colchicine_pkl,
-      colchicine_pkl_sz, "{\"includePkl\":false}"));
-  assert(get_mol_from_png_blob(
-      png_no_metadata_blob, png_no_metadata_blob_sz, &mpkl, &mpkl_sz, NULL));
+  assert(add_mol_to_png_blob(&png_no_metadata_blob, &png_no_metadata_blob_sz,
+                             colchicine_pkl, colchicine_pkl_sz,
+                             "{\"includePkl\":false}"));
+  assert(get_mol_from_png_blob(png_no_metadata_blob, png_no_metadata_blob_sz,
+                               &mpkl, &mpkl_sz, NULL));
   assert(mpkl && mpkl_sz);
   assert(!has_coords(mpkl, mpkl_sz));
   free(mpkl);
@@ -3890,21 +3893,24 @@ M  END\n";
   memcpy(png_no_metadata_blob, png_no_metadata_blob2, png_no_metadata_blob2_sz);
   assert(add_mol_to_png_blob(
       &png_no_metadata_blob, &png_no_metadata_blob_sz, colchicine_pkl,
-      colchicine_pkl_sz, "{\"includePkl\":false,\"includeSmiles\":false,\"includeMol\":true}"));
-  assert(get_mol_from_png_blob(
-      png_no_metadata_blob, png_no_metadata_blob_sz, &mpkl, &mpkl_sz, NULL));
+      colchicine_pkl_sz,
+      "{\"includePkl\":false,\"includeSmiles\":false,\"includeMol\":true}"));
+  assert(get_mol_from_png_blob(png_no_metadata_blob, png_no_metadata_blob_sz,
+                               &mpkl, &mpkl_sz, NULL));
   assert(mpkl && mpkl_sz);
   assert(has_coords(mpkl, mpkl_sz) == 2);
   free(mpkl);
   // use PKL
   set_2d_coords(&colchicine_pkl, &colchicine_pkl_sz);
   assert(has_coords(colchicine_pkl, colchicine_pkl_sz) == 2);
-  set_prop(&colchicine_pkl, &colchicine_pkl_sz, PROPERTY_NAME, PROPERTY_VALUE, 0);
+  set_prop(&colchicine_pkl, &colchicine_pkl_sz, PROPERTY_NAME, PROPERTY_VALUE,
+           0);
   assert(add_mol_to_png_blob(
       &png_no_metadata_blob, &png_no_metadata_blob_sz, colchicine_pkl,
-      colchicine_pkl_sz, "{\"includePkl\":true,\"includeSmiles\":false,\"includeMol\":false,\"propertyFlags\":{\"NoProps\":true}}"));
-  assert(get_mol_from_png_blob(
-      png_no_metadata_blob, png_no_metadata_blob_sz, &mpkl, &mpkl_sz, NULL));
+      colchicine_pkl_sz,
+      "{\"includePkl\":true,\"includeSmiles\":false,\"includeMol\":false,\"propertyFlags\":{\"NoProps\":true}}"));
+  assert(get_mol_from_png_blob(png_no_metadata_blob, png_no_metadata_blob_sz,
+                               &mpkl, &mpkl_sz, NULL));
   assert(mpkl && mpkl_sz);
   assert(has_coords(mpkl, mpkl_sz) == 2);
   assert(!has_prop(mpkl, mpkl_sz, PROPERTY_NAME));
@@ -3912,9 +3918,10 @@ M  END\n";
   memcpy(png_no_metadata_blob, png_no_metadata_blob2, png_no_metadata_blob2_sz);
   assert(add_mol_to_png_blob(
       &png_no_metadata_blob, &png_no_metadata_blob_sz, colchicine_pkl,
-      colchicine_pkl_sz, "{\"includePkl\":true,\"includeSmiles\":false,\"includeMol\":false,\"propertyFlags\":{\"AllProps\":true}}"));
-  assert(get_mol_from_png_blob(
-      png_no_metadata_blob, png_no_metadata_blob_sz, &mpkl, &mpkl_sz, NULL));
+      colchicine_pkl_sz,
+      "{\"includePkl\":true,\"includeSmiles\":false,\"includeMol\":false,\"propertyFlags\":{\"AllProps\":true}}"));
+  assert(get_mol_from_png_blob(png_no_metadata_blob, png_no_metadata_blob_sz,
+                               &mpkl, &mpkl_sz, NULL));
   assert(mpkl && mpkl_sz);
   assert(has_coords(mpkl, mpkl_sz) == 2);
   assert(has_prop(mpkl, mpkl_sz, PROPERTY_NAME));
@@ -3926,9 +3933,10 @@ M  END\n";
   memcpy(png_no_metadata_blob, png_no_metadata_blob2, png_no_metadata_blob2_sz);
   assert(add_mol_to_png_blob(
       &png_no_metadata_blob, &png_no_metadata_blob_sz, colchicine_pkl,
-      colchicine_pkl_sz, "{\"includePkl\":false,\"includeSmiles\":true,\"includeMol\":false,\"propertyFlags\":{\"NoProps\":true},\"CX_ALL_BUT_COORDS\":true}"));
-  assert(get_mol_from_png_blob(
-      png_no_metadata_blob, png_no_metadata_blob_sz, &mpkl, &mpkl_sz, NULL));
+      colchicine_pkl_sz,
+      "{\"includePkl\":false,\"includeSmiles\":true,\"includeMol\":false,\"propertyFlags\":{\"NoProps\":true},\"CX_ALL_BUT_COORDS\":true}"));
+  assert(get_mol_from_png_blob(png_no_metadata_blob, png_no_metadata_blob_sz,
+                               &mpkl, &mpkl_sz, NULL));
   assert(mpkl && mpkl_sz);
   assert(!has_coords(mpkl, mpkl_sz));
   assert(!has_prop(mpkl, mpkl_sz, PROPERTY_NAME));
@@ -3942,23 +3950,30 @@ M  END\n";
   assert(smi);
   assert(strstr(smi, "wU:22.24|"));
   free(smi);
-  smi = get_cxsmiles(colchicine_pkl, colchicine_pkl_sz, "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionTrue\"}");
+  smi = get_cxsmiles(
+      colchicine_pkl, colchicine_pkl_sz,
+      "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionTrue\"}");
   assert(smi);
   assert(strstr(smi, "wU:22.23|"));
   free(smi);
   memcpy(png_no_metadata_blob, png_no_metadata_blob2, png_no_metadata_blob2_sz);
   assert(add_mol_to_png_blob(
       &png_no_metadata_blob, &png_no_metadata_blob_sz, colchicine_pkl,
-      colchicine_pkl_sz, "{\"includePkl\":true,\"includeSmiles\":true,\"includeMol\":true,\"propertyFlags\":{\"AtomProps\":true,\"BondProps\":true}}"));
-  assert(get_mol_from_png_blob(
-      png_no_metadata_blob, png_no_metadata_blob_sz, &mpkl, &mpkl_sz, NULL));
+      colchicine_pkl_sz,
+      "{\"includePkl\":true,\"includeSmiles\":true,\"includeMol\":true,\"propertyFlags\":{\"AtomProps\":true,\"BondProps\":true}}"));
+  assert(get_mol_from_png_blob(png_no_metadata_blob, png_no_metadata_blob_sz,
+                               &mpkl, &mpkl_sz, NULL));
   assert(mpkl && mpkl_sz);
   assert(has_coords(mpkl, mpkl_sz) == 2);
-  smi = get_cxsmiles(mpkl, mpkl_sz, "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionTrue\"}");
+  smi = get_cxsmiles(
+      mpkl, mpkl_sz,
+      "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionTrue\"}");
   assert(smi);
   assert(strstr(smi, "wU:22.23|"));
   free(smi);
-  smi = get_cxsmiles(mpkl, mpkl_sz, "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionClear\"}");
+  smi = get_cxsmiles(
+      mpkl, mpkl_sz,
+      "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionClear\"}");
   assert(smi);
   assert(strstr(smi, "wU:22.24|"));
   free(smi);
@@ -3976,16 +3991,21 @@ M  END\n";
   memcpy(png_no_metadata_blob, png_no_metadata_blob2, png_no_metadata_blob2_sz);
   assert(add_mol_to_png_blob(
       &png_no_metadata_blob, &png_no_metadata_blob_sz, colchicine_pkl,
-      colchicine_pkl_sz, "{\"includePkl\":false,\"includeSmiles\":true,\"includeMol\":true,\"propertyFlags\":{\"AtomProps\":true,\"BondProps\":true}}"));
-  assert(get_mol_from_png_blob(
-      png_no_metadata_blob, png_no_metadata_blob_sz, &mpkl, &mpkl_sz, NULL));
+      colchicine_pkl_sz,
+      "{\"includePkl\":false,\"includeSmiles\":true,\"includeMol\":true,\"propertyFlags\":{\"AtomProps\":true,\"BondProps\":true}}"));
+  assert(get_mol_from_png_blob(png_no_metadata_blob, png_no_metadata_blob_sz,
+                               &mpkl, &mpkl_sz, NULL));
   assert(mpkl && mpkl_sz);
   assert(has_coords(mpkl, mpkl_sz) == 2);
-  smi = get_cxsmiles(mpkl, mpkl_sz, "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionTrue\"}");
+  smi = get_cxsmiles(
+      mpkl, mpkl_sz,
+      "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionTrue\"}");
   assert(smi);
   assert(strstr(smi, "wU:22.24|"));
   free(smi);
-  smi = get_cxsmiles(mpkl, mpkl_sz, "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionClear\"}");
+  smi = get_cxsmiles(
+      mpkl, mpkl_sz,
+      "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionClear\"}");
   assert(smi);
   assert(strstr(smi, "wU:22.24|"));
   free(smi);
@@ -4004,16 +4024,21 @@ M  END\n";
   memcpy(png_no_metadata_blob, png_no_metadata_blob2, png_no_metadata_blob2_sz);
   assert(add_mol_to_png_blob(
       &png_no_metadata_blob, &png_no_metadata_blob_sz, colchicine_pkl,
-      colchicine_pkl_sz, "{\"includePkl\":false,\"includeSmiles\":true,\"includeMol\":true,\"propertyFlags\":{\"AtomProps\":true,\"BondProps\":true},\"restoreBondDirOption\":\"RestoreBondDirOptionTrue\"}"));
-  assert(get_mol_from_png_blob(
-      png_no_metadata_blob, png_no_metadata_blob_sz, &mpkl, &mpkl_sz, NULL));
+      colchicine_pkl_sz,
+      "{\"includePkl\":false,\"includeSmiles\":true,\"includeMol\":true,\"propertyFlags\":{\"AtomProps\":true,\"BondProps\":true},\"restoreBondDirOption\":\"RestoreBondDirOptionTrue\"}"));
+  assert(get_mol_from_png_blob(png_no_metadata_blob, png_no_metadata_blob_sz,
+                               &mpkl, &mpkl_sz, NULL));
   assert(mpkl && mpkl_sz);
   assert(has_coords(mpkl, mpkl_sz) == 2);
-  smi = get_cxsmiles(mpkl, mpkl_sz, "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionTrue\"}");
+  smi = get_cxsmiles(
+      mpkl, mpkl_sz,
+      "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionTrue\"}");
   assert(smi);
   assert(strstr(smi, "wU:22.23|"));
   free(smi);
-  smi = get_cxsmiles(mpkl, mpkl_sz, "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionClear\"}");
+  smi = get_cxsmiles(
+      mpkl, mpkl_sz,
+      "{\"CX_ALL\":true,\"restoreBondDirOption\":\"RestoreBondDirOptionClear\"}");
   assert(smi);
   assert(strstr(smi, "wU:22.24|"));
   free(smi);

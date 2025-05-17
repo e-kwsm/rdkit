@@ -211,7 +211,7 @@ class MarvinRectangle {
 
 template <typename T>
 typename std::vector<std::unique_ptr<T>>::iterator findUniquePtr(
-    std::vector<std ::unique_ptr<T>> &vector, T *itemToFind) {
+    std::vector<std::unique_ptr<T>> &vector, T *itemToFind) {
   auto foundUniqIter = find_if(vector.begin(), vector.end(),
                                [itemToFind](std::unique_ptr<T> &uniquePtr) {
                                  return uniquePtr.get() == itemToFind;
@@ -225,7 +225,7 @@ typename std::vector<std::unique_ptr<T>>::iterator findUniquePtr(
 }
 
 template <typename T>
-void eraseUniquePtr(std::vector<std ::unique_ptr<T>> &vector, T *itemToErase) {
+void eraseUniquePtr(std::vector<std::unique_ptr<T>> &vector, T *itemToErase) {
   auto removeUniqIter = findUniquePtr<T>(vector, itemToErase);
 
   if (removeUniqIter == vector.end()) {
