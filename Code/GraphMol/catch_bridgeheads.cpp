@@ -36,7 +36,7 @@ TEST_CASE("details") {
                  {{0, 1}, {5, 15}},
                  {{2, 3}, {12, 16}},
              }},
-        };
+    };
     for (const auto &[smiles, expected] : testCases) {
       INFO(smiles);
       auto mol = v2::SmilesParse::MolFromSmiles(smiles);
@@ -64,7 +64,7 @@ TEST_CASE("details") {
         testCases{
             {"C1CC1C1CC2CCC1C2", {{{1, 2}, {8, 11}}}},
             {"C1CCCC2C1CCC2", {{{0, 1}, {4}}}},
-        };
+    };
     for (const auto &[smiles, expected] : testCases) {
       INFO(smiles);
       auto mol = v2::SmilesParse::MolFromSmiles(smiles);
@@ -116,7 +116,7 @@ TEST_CASE("Bridgeheads") {
               {7, 10, {0, 7, 8, 9, 10}, {0, 7, 12, 11, 10}}}},
             // cubane doesn't have any bridgeheads
             {"C12C3C4C1C5C2C3C45", {}},
-        };
+    };
     for (const auto &[smiles, expected] : testCases) {
       INFO(smiles);
       auto mol = v2::SmilesParse::MolFromSmiles(smiles);

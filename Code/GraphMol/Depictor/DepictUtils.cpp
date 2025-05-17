@@ -36,7 +36,7 @@ unsigned int NUM_BONDS_FLIPS = 3;
 double ANGLE_EXPANSION_INCREMENT = 0.0873;  // 5 degrees per step
 double MAX_ANGLE_EXPANSION = 3. * ANGLE_EXPANSION_INCREMENT;
 unsigned int MAX_ANGLE_EXPANSION_ITERS = 20;
-  
+
 std::uint64_t getAtomDepictRank(const RDKit::Atom *at) {
   const int maxAtNum = 1000;
   const int maxDeg = 100;
@@ -213,10 +213,9 @@ int pickFirstRingToEmbed(const RDKit::ROMol &mol,
       ranks.push_back(getAtomDepictRank(atom));
     }
     std::sort(ranks.begin(), ranks.end(), std::greater<>{});
-    if (subs < minsubs ||
-        (subs == minsubs &&
-         (fusedRing.size() > maxSize ||
-          (fusedRing.size() == maxSize && ranks > bestRanks)))) {
+    if (subs < minsubs || (subs == minsubs && (fusedRing.size() > maxSize ||
+                                               (fusedRing.size() == maxSize &&
+                                                ranks > bestRanks)))) {
       res = cnt;
       minsubs = subs;
       maxSize = fusedRing.size();
@@ -619,11 +618,10 @@ T rankAtomsByRank(const RDKit::ROMol &mol, const T &commAtms, bool ascending) {
         // _CIPRank-driven behavior
         rank = mol.getNumAtoms() - rank;
       }
-      rankAid.emplace_back(
-          static_cast<std::uint64_t>(rank) +
-              static_cast<std::uint64_t>(mol.getNumAtoms()) *
-                  getAtomDepictRank(at),
-          aid);
+      rankAid.emplace_back(static_cast<std::uint64_t>(rank) +
+                               static_cast<std::uint64_t>(mol.getNumAtoms()) *
+                                   getAtomDepictRank(at),
+                           aid);
     } else {
       rankAid.emplace_back(rank, aid);
     }

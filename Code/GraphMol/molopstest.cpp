@@ -5075,7 +5075,9 @@ TEST_CASE("Testing github issue 418: removeHs not updating H count") {
     REQUIRE(m->getAtomWithIdx(0)->getNumExplicitHs() == 4);
     delete m;
   }
-  { REQUIRE_THROWS_AS(SmilesToMol("[H]N([H])([H])[H]"), MolSanitizeException); }
+  {
+    REQUIRE_THROWS_AS(SmilesToMol("[H]N([H])([H])[H]"), MolSanitizeException);
+  }
 }
 
 TEST_CASE(
@@ -7113,8 +7115,7 @@ TEST_CASE(
 }
 
 TEST_CASE("adjustHs preserves hydrogens lost during aromaticity perception") {
-  std::unique_ptr<RWMol> mol{
-      SmilesToMol("O=C1NC=CC2=C1C=CC=C2", 0, false)};
+  std::unique_ptr<RWMol> mol{SmilesToMol("O=C1NC=CC2=C1C=CC=C2", 0, false)};
   REQUIRE(mol);
 
   MolOps::sanitizeMol(*mol);
@@ -8125,7 +8126,8 @@ TEST_CASE("Query hydrogen inspection is silent without silencing merging") {
 #ifdef RDK_TEST_MULTITHREADED
 namespace {
 void inspectQueryHydrogens(const ROMol &mol, std::atomic<bool> &start,
-                           std::atomic<bool> &done, std::atomic<bool> &correct) {
+                           std::atomic<bool> &done,
+                           std::atomic<bool> &correct) {
   while (!start.load()) {
     std::this_thread::yield();
   }

@@ -1716,7 +1716,8 @@ query = MakePropertyRangeQuery('exactmw', 0, 500)
 query.Match( mol ))DOC",
       nb::rv_policy::take_ownership);
 
-  using DCLVDotDensity = RDKit::Descriptors::DoubleCubicLatticeVolume::DotDensity;
+  using DCLVDotDensity =
+      RDKit::Descriptors::DoubleCubicLatticeVolume::DotDensity;
   nb::enum_<DCLVDotDensity>(m, "DCLVDotDensity", "DCLV surface dot density")
       .value("Dots320", DCLVDotDensity::Dots320)
       .value("Dots1280", DCLVDotDensity::Dots1280)
@@ -1750,9 +1751,9 @@ query.Match( mol ))DOC",
    - includeLigand: flag to include or exclude a bound ligand when input is a protein (default=True)
    - probeRadius: radius of the solvent probe (default=1.2)
    - confId: conformer ID to consider (default=-1))DOC")
-      .def_rw(
-          "dotDensity", &RDKit::Descriptors::DoubleCubicLatticeVolume::dotDensity,
-          "DCLVDotDensity.Dots320 (default), Dots1280 or Dots5120.")
+      .def_rw("dotDensity",
+              &RDKit::Descriptors::DoubleCubicLatticeVolume::dotDensity,
+              "DCLVDotDensity.Dots320 (default), Dots1280 or Dots5120.")
       .def("GetSurfaceArea",
            &RDKit::Descriptors::DoubleCubicLatticeVolume::getSurfaceArea,
            "Get the Surface Area of the Molecule or Protein")
@@ -1883,21 +1884,23 @@ query.Match( mol ))DOC",
         "Returns 2D Autocorrelation descriptors vector");
 #endif
 
-  nb::class_<RDKit::Descriptors::EStates>(m, "EStates",R"DOC(Holds the maximum and minimum EState and absolute EState indices [Hall, Mohney and Kier].)DOC")
-    .def(nb::init<>())
-    .def_ro("maxEState", &RDKit::Descriptors::EStates::maxEState,
-	    "Maximum EState index")
-    .def_ro("minEState", &RDKit::Descriptors::EStates::minEState,
-	    "Minimum EState index")
-    .def_ro("maxAbsEState", &RDKit::Descriptors::EStates::maxAbsEState,
-	    "Maximum Absolute EState index")
-    .def_ro("minAbsEState", &RDKit::Descriptors::EStates::minAbsEState,
-	    "Minimum Absolute EState index")
-    ;
-  m.def("CalcEStates", RDKit::Descriptors::calcEStates, "mol"_a,
-        "Returns the maximum and minimum EState and absolute EState indices for the molecule (Hall, Mohney and Kier, "
-        "JCICS 31, 76-81 (1991))");
-      
+  nb::class_<RDKit::Descriptors::EStates>(
+      m, "EStates",
+      R"DOC(Holds the maximum and minimum EState and absolute EState indices [Hall, Mohney and Kier].)DOC")
+      .def(nb::init<>())
+      .def_ro("maxEState", &RDKit::Descriptors::EStates::maxEState,
+              "Maximum EState index")
+      .def_ro("minEState", &RDKit::Descriptors::EStates::minEState,
+              "Minimum EState index")
+      .def_ro("maxAbsEState", &RDKit::Descriptors::EStates::maxAbsEState,
+              "Maximum Absolute EState index")
+      .def_ro("minAbsEState", &RDKit::Descriptors::EStates::minAbsEState,
+              "Minimum Absolute EState index");
+  m.def(
+      "CalcEStates", RDKit::Descriptors::calcEStates, "mol"_a,
+      "Returns the maximum and minimum EState and absolute EState indices for the molecule (Hall, Mohney and Kier, "
+      "JCICS 31, 76-81 (1991))");
+
   // descriptors ported from python
   m.def("CalcEStateIndices", RDKit::Descriptors::calcEStateIndices, "mol"_a,
         "Returns the EState indices of the atoms (Hall, Mohney and Kier, "
@@ -1985,7 +1988,7 @@ query.Match( mol ))DOC",
       "Trinajstic). dMat is as for CalcIpc");
   m.attr("_CalcAvgIpc_version") = RDKit::Descriptors::avgIpcVersion;
 #endif
-  
+
   m.def("CalcHeavyAtomMolWt", RDKit::Descriptors::calcHeavyAtomMolWt, "mol"_a,
         "Returns the average molecular weight ignoring hydrogens");
   m.attr("_CalcHeavyAtomMolWt_version") =
@@ -1999,24 +2002,28 @@ query.Match( mol ))DOC",
   m.attr("_CalcNumRadicalElectrons_version") =
       RDKit::Descriptors::NumRadicalElectronsVersion;
 
-  nb::class_<RDKit::Descriptors::PartialCharges>(m, "PartialCharges",
-						 "Computes max and min of Gasteiger partial charges and absolute partial charges")
-    .def(nb::init<>())
-    
-    .def_ro("maxPartialCharge", &RDKit::Descriptors::PartialCharges::maxPartialCharge,
-	    "Maximum partial charge")
-    .def_ro("minPartialCharge", &RDKit::Descriptors::PartialCharges::minPartialCharge,
-	    "Minimum partial charge")
-    .def_ro("maxAbsPartialCharge", &RDKit::Descriptors::PartialCharges::maxAbsPartialCharge,
-	    "Maximum Absolute partial charge")
-    .def_ro("minAbsPartialCharge", &RDKit::Descriptors::PartialCharges::minAbsPartialCharge,
-	    "Minimum Absolute partial charge")
-    ;
+  nb::class_<RDKit::Descriptors::PartialCharges>(
+      m, "PartialCharges",
+      "Computes max and min of Gasteiger partial charges and absolute partial charges")
+      .def(nb::init<>())
 
-  m.def("CalcPartialCharges", RDKit::Descriptors::calcPartialCharges,
-	"mol"_a,
-	"Returns Computes max and min of Gasteiger partial charges and absolute partial charges"
-	"molecule with no atoms return -500 for max and 500 for minimum charges");
+      .def_ro("maxPartialCharge",
+              &RDKit::Descriptors::PartialCharges::maxPartialCharge,
+              "Maximum partial charge")
+      .def_ro("minPartialCharge",
+              &RDKit::Descriptors::PartialCharges::minPartialCharge,
+              "Minimum partial charge")
+      .def_ro("maxAbsPartialCharge",
+              &RDKit::Descriptors::PartialCharges::maxAbsPartialCharge,
+              "Maximum Absolute partial charge")
+      .def_ro("minAbsPartialCharge",
+              &RDKit::Descriptors::PartialCharges::minAbsPartialCharge,
+              "Minimum Absolute partial charge");
+
+  m.def(
+      "CalcPartialCharges", RDKit::Descriptors::calcPartialCharges, "mol"_a,
+      "Returns Computes max and min of Gasteiger partial charges and absolute partial charges"
+      "molecule with no atoms return -500 for max and 500 for minimum charges");
 
   m.def("CalcMaxPartialCharge", RDKit::Descriptors::calcMaxPartialCharge,
         "mol"_a,

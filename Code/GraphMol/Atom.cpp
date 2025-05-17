@@ -649,9 +649,7 @@ int Atom::calcImplicitValence(bool strict) {
   return d_implicitValence;
 }
 
-void Atom::setMonomerInfo(AtomMonomerInfo *info) {
-  dp_monomerInfo.reset(info);
-}
+void Atom::setMonomerInfo(AtomMonomerInfo *info) { dp_monomerInfo.reset(info); }
 
 void Atom::setMacroAtomInfo(MacroAtomInfo *info) {
   dp_macroAtomInfo.reset(info);
