@@ -49,7 +49,7 @@ namespace MolInterchange {
 
 namespace {
 struct DefaultValueCache {
-  DefaultValueCache(const bj::value &defs) : bjDefaults(defs){};
+  DefaultValueCache(const bj::value &defs) : bjDefaults(defs) {};
   const bj::value &bjDefaults;
   mutable std::map<const char *, int> intMap;
   mutable std::map<const char *, bool> boolMap;

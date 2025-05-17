@@ -43,7 +43,9 @@ TEST_CASE("ControlCHandler restores the handler it replaced") {
   SECTION("nested handlers") {
     {
       ControlCHandler outer;
-      { ControlCHandler inner; }
+      {
+        ControlCHandler inner;
+      }
       CHECK(currentHandler() != &outsideHandler);
     }
     CHECK(currentHandler() == &outsideHandler);

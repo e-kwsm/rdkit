@@ -369,9 +369,7 @@ class RDKIT_GRAPHMOL_EXPORT Atom : public RDProps {
   int calcImplicitValence(bool strict = true);
 
   AtomMonomerInfo *getMonomerInfo() { return dp_monomerInfo.get(); }
-  const AtomMonomerInfo *getMonomerInfo() const {
-    return dp_monomerInfo.get();
-  }
+  const AtomMonomerInfo *getMonomerInfo() const { return dp_monomerInfo.get(); }
   //! takes ownership of the pointer
   void setMonomerInfo(AtomMonomerInfo *info);
 
