@@ -82,7 +82,7 @@ std::uint64_t StereoisomerEnumerator::getStereoisomerCount() const {
 
 std::unique_ptr<ROMol> StereoisomerEnumerator::next() {
   if (d_numReturned == d_numToReturn) {
-    return std::unique_ptr<ROMol>();
+    return {};
   }
   auto isomer = generateRandomIsomer();
   if (!isomer) {
@@ -235,7 +235,7 @@ std::unique_ptr<ROMol> StereoisomerEnumerator::generateRandomIsomer() {
       return isomer;
     }
   }
-  return std::unique_ptr<ROMol>();
+  return {};
 }
 
 std::unique_ptr<ROMol> StereoisomerEnumerator::buildIsomer(
