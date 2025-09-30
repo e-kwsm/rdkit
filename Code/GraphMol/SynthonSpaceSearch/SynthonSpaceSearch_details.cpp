@@ -914,7 +914,7 @@ std::unique_ptr<ROMol> buildProduct(
   std::unique_ptr<ROMol> zipProdMol;
   try {
     zipProdMol = molzip(*prodMol, mzparams);
-    MolOps::sanitizeMol(*static_cast<RWMol *>(zipProdMol.get()));
+    MolOps::sanitizeMol(*dynamic_cast<RWMol *>(zipProdMol.get()));
   } catch (std::exception &e) {
     std::cout << "AWOOGA :: Failed to zip " << MolToSmiles(*prodMol)
               << " because " << std::endl
@@ -1229,7 +1229,7 @@ std::unique_ptr<RWMol> trimSampleMol(ROMol &mol, size_t molNum) {
       }
     }
   }
-  std::unique_ptr<RWMol> newMol(static_cast<RWMol *>(
+  std::unique_ptr<RWMol> newMol(dynamic_cast<RWMol *>(
       MolFragmenter::fragmentOnBonds(mol, bondsToGo, false)));
   std::vector<std::vector<int>> molFrags;
   auto numFrags = MolOps::getMolFrags(*newMol, molFrags);

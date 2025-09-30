@@ -181,7 +181,7 @@ bool atom_query_needs_rings(const Atom::QUERYATOM_QUERY *query) {
   }
   const auto &desc = query->getDescription();
   if (desc == "RecursiveStructure") {
-    const auto *rsq = static_cast<const RecursiveStructureQuery *>(query);
+    const auto *rsq = dynamic_cast<const RecursiveStructureQuery *>(query);
     return rsq->getQueryMol() != nullptr &&
            query_needs_rings(*rsq->getQueryMol());
   }

@@ -106,7 +106,7 @@ std::vector<std::string> MHFPEncoder::CreateShingling(
     atomIndices[atomRanks[i]] = i;
   }
   std::unique_ptr<RWMol> tmol{
-      static_cast<RWMol *>(MolOps::renumberAtoms(mol, atomIndices))};
+      dynamic_cast<RWMol *>(MolOps::renumberAtoms(mol, atomIndices))};
   if (kekulize) {
     MolOps::Kekulize(*dynamic_cast<RWMol *>(tmol.get()));
   }

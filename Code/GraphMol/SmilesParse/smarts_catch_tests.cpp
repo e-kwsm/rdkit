@@ -298,22 +298,22 @@ TEST_CASE("@{n} SMARTS bond ring count") {
     REQUIRE(q1);
     auto q2 = "*@{1-2}*"_smarts;
     REQUIRE(q2);
-    auto qb1 = static_cast<QueryBond *>(q1->getBondWithIdx(0));
-    auto qb2 = static_cast<QueryBond *>(q2->getBondWithIdx(0));
+    auto qb1 = dynamic_cast<QueryBond *>(q1->getBondWithIdx(0));
+    auto qb2 = dynamic_cast<QueryBond *>(q2->getBondWithIdx(0));
     CHECK(qb1->QueryMatch(qb2));
 
     // Different ranges do not match
     auto q3 = "*@{3-4}*"_smarts;
     REQUIRE(q3);
-    auto qb3 = static_cast<QueryBond *>(q3->getBondWithIdx(0));
+    auto qb3 = dynamic_cast<QueryBond *>(q3->getBondWithIdx(0));
     CHECK(!qb1->QueryMatch(qb3));
 
     auto qEq = "*@{2}*"_smarts;
     REQUIRE(qEq);
     auto qRange = "*@{1-3}*"_smarts;
     REQUIRE(qRange);
-    auto qbEq = static_cast<QueryBond *>(qEq->getBondWithIdx(0));
-    auto qbRange = static_cast<QueryBond *>(qRange->getBondWithIdx(0));
+    auto qbEq = dynamic_cast<QueryBond *>(qEq->getBondWithIdx(0));
+    auto qbRange = dynamic_cast<QueryBond *>(qRange->getBondWithIdx(0));
     CHECK(!qbEq->QueryMatch(qbRange));
     CHECK(!qbRange->QueryMatch(qbEq));
 
@@ -321,8 +321,8 @@ TEST_CASE("@{n} SMARTS bond ring count") {
     REQUIRE(qG1);
     auto qL1 = "*@{-2}*"_smarts;
     REQUIRE(qL1);
-    auto qbG1 = static_cast<QueryBond *>(qG1->getBondWithIdx(0));
-    auto qbL1 = static_cast<QueryBond *>(qL1->getBondWithIdx(0));
+    auto qbG1 = dynamic_cast<QueryBond *>(qG1->getBondWithIdx(0));
+    auto qbL1 = dynamic_cast<QueryBond *>(qL1->getBondWithIdx(0));
     CHECK(qbG1->QueryMatch(qbL1));
   }
 }
