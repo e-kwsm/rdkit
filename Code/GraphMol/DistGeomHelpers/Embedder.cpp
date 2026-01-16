@@ -1284,9 +1284,8 @@ RDKIT_DISTGEOMHELPERS_EXPORT void findDoubleBonds(
       // if there's stereo, handle that too:
       if (bnd->getStereo() > Bond::BondStereo::STEREOANY) {
         // only do this if the controlling atoms aren't in the coord map
-        if (coordMap &&
-            coordMap->find(bnd->getStereoAtoms()[0]) != coordMap->end() &&
-            coordMap->find(bnd->getStereoAtoms()[1]) != coordMap->end()) {
+        if (coordMap && coordMap->contains(bnd->getStereoAtoms()[0]) &&
+            coordMap->contains(bnd->getStereoAtoms()[1])) {
           continue;
         }
         int sign = 1;
@@ -1477,7 +1476,7 @@ void findChiralSets(
               atom->getIdx(), nbrs[0], nbrs[1], nbrs[2], nbrs[3],
               -volUpperBound, -volLowerBound, structureFlags));
         } else {
-          if ((coordMap && coordMap->find(atom->getIdx()) != coordMap->end()) ||
+          if ((coordMap && coordMap->contains(atom->getIdx())) ||
               (mol.getRingInfo()->isInitialized() &&
                (mol.getRingInfo()->numAtomRings(atom->getIdx()) < 2 ||
                 mol.getRingInfo()->isAtomInRingOfSize(atom->getIdx(), 3)))) {
