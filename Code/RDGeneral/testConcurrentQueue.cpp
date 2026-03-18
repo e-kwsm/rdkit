@@ -86,7 +86,7 @@ TEST_CASE("testPushAndPop") {
 
   REQUIRE(q->isEmpty());
 
-  delete (q);
+  delete q;
 }
 
 TEST_CASE("testIsEmptyAndDone") {
