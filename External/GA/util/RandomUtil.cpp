@@ -29,7 +29,7 @@ std::mutex randomMutex;
 
 RandomUtil::RandomUtil() : realDistribution(0, 1) {}
 
-RandomUtil::~RandomUtil() {}
+RandomUtil::~RandomUtil() = default;
 
 void RandomUtil::seed(uint32_t seed_) {
   const std::lock_guard<std::mutex> lock(randomMutex);
